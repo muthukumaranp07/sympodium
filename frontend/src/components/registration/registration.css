@@ -1,0 +1,60 @@
+.reg-page, .confirmation { padding-block: 2rem 4rem; }
+.reg-layout { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(20rem, 1fr); gap: clamp(1.5rem, 4vw, 4rem); margin-top: 1.5rem; align-items: start; }
+.reg-story, .reg-sidebar { display: grid; gap: 1.25rem; min-width: 0; }
+.reg-story h1 { font-size: clamp(2.8rem, 5vw, 4.5rem); overflow-wrap: anywhere; }
+.reg-story section h2 { margin-bottom: 1rem; }
+.reg-banner { border-radius: .8rem; overflow: hidden; }
+.reg-badges, .pass-actions { display: flex; gap: .7rem; flex-wrap: wrap; }
+.reg-sidebar { position: sticky; top: 5.4rem; max-height: calc(100dvh - 6.4rem); overflow: auto; }
+.registration-panel, .reg-box, .reg-ticket { background: white; border: 1px solid var(--line); border-radius: .8rem; }
+.registration-panel, .reg-box, .pass-body, .pass-heading, .pass-actions { padding: clamp(1.1rem, 2.5vw, 2rem); }
+.registration-panel h2 { font-size: 1.65rem; margin-bottom: 1rem; }
+.reg-box h3, .reg-team legend { font-weight: 700; }
+.reg-box p { margin-block: .4rem; }
+.reg-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .8rem; }
+.reg-field { display: grid; gap: .25rem; align-content: start; font-size: .875rem; }
+.reg-field input, .reg-field select { min-width: 0; width: 100%; margin: 0; border: 1px solid #9eaaa0; border-radius: .35rem; padding: .55rem; background: white; }
+.reg-field [aria-invalid="true"] { border-color: #ae3826; }
+.reg-field small, .reg-alert { color: #962c1d; }
+.reg-alert { padding: .7rem; background: #fff2ed; margin-bottom: .8rem; }
+.reg-team { grid-column: 1 / -1; }
+.reg-team > *, .reg-member > * { margin-block: .4rem; }
+.reg-member { padding: .7rem; border: 1px solid var(--line); }
+.reg-submit { margin-top: 1.1rem; width: 100%; }
+.reg-submit:disabled { opacity: .7; cursor: wait; }
+.confirmation { max-width: 49rem; }
+.confirm-heading { color: var(--green); margin-bottom: 1.5rem; }
+.confirm-heading h1 { font-size: clamp(2.4rem, 6vw, 4rem); margin: .65rem 0; }
+.reg-ticket { overflow: hidden; margin-bottom: 1.5rem; }
+.pass-heading { background: #edf4e3; border-bottom: 1px dashed var(--green); }
+.pass-heading h1 { margin: .5rem 0; font-size: clamp(1.6rem, 5vw, 2.5rem); overflow-wrap: anywhere; }
+.pass-body > div { min-width: 0; max-width: 100%; }
+.pass-body figure { flex: 0 0 auto; max-width: 180px; text-align: center; font-size: .875rem; }
+.pass-body { display: flex; gap: 1rem; align-items: start; justify-content: space-between; }
+.pass-code { font: 700 clamp(1.1rem, 3vw, 1.65rem) var(--font-mono); }
+.pass-details { display: grid; gap: .75rem; margin-top: 1.25rem; overflow-wrap: anywhere; }
+.pass-details dt { color: #47564d; font-size: .8rem; }
+.pass-actions { justify-content: space-between; border-top: 1px solid var(--line); }
+@media (max-width: 800px) {
+  .reg-layout { grid-template-columns: minmax(0, 1fr); }
+  .reg-sidebar { position: static; max-height: none; overflow: visible; }
+}
+@media (max-width: 480px) {
+  .reg-grid { grid-template-columns: 1fr; }
+  .pass-body { flex-direction: column; }
+}
+.reg-invalid { border: 1px solid #fda4af; border-left: 4px solid #be123c; border-radius: .5rem; color: #881337; background: #fff1f2; padding: 1rem; margin-block: 1rem; overflow-wrap: anywhere; }
+.reg-invalid h2 { font-size: 1.45rem; }
+.reg-pill { display: inline-block; width: fit-content; padding: .2rem .6rem; border-radius: 1rem; font-size: .8rem; font-weight: 600; }
+.reg-good { background: #d1fae5; color: #065f46; }
+.reg-bad { background: #ffe4e6; color: #9f1239; }
+@media print {
+  .calendar-action { display: none !important; }
+  body:has(.reg-ticket) { background: white; }
+  #root:has(.reg-ticket) { display: block; min-height: 0; }
+  #root:has(.reg-ticket) > :not(.page-enter), .confirmation > :not(.reg-ticket):not(.reg-invalid), .reg-ticket .pass-actions, [data-sonner-toaster] { display: none !important; }
+  .confirmation { width: 100%; max-width: none; padding: 0; }
+  .reg-ticket { break-inside: avoid; margin: 0; }
+  .pass-body { flex-direction: row; }
+  .pass-body svg { flex-shrink: 0; }
+}
